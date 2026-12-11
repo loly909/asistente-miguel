@@ -30,8 +30,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify({ message: userText }),
             });
 
-            const data = await response.json();
-            thinkingMessage.textContent = data.reply;
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                thinkingMessage.textContent = data.error || 'Hubo un error. Por favor, intenta de nuevo.';
+                return;
+            }
+            thinkingMessage.textContent = data.reply || 'No pude obtener una respuesta.';
 
         } catch (error) {
             thinkingMessage.textContent = 'Hubo un error. Por favor, intenta de nuevo.';
